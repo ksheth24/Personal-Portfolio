@@ -21,22 +21,19 @@ function Hero() {
                 <div className="flex justify-center pt-12">
                     <Card />
                 </div>
-                <div className="flex-1 flex flex-col items-center justify-center gap-7"> 
+                <div className="flex-1 flex flex-col items-center justify-center gap-12"> 
                     <h1 className="text-8xl text-slate-900 font-montserrat font-bold mb-4">
-                        Keshav Sheth's Portfolio
+                        Keshav Sheth&apos;s Portfolio
                     </h1>
-                    <h2 className="text-5xl text-slate-900 font-inter mb-4">
-                        I'm a{" "}
-                        <span className="font-semibold font-poppins">
-                            <RotatingText
-                                text={[
-                                    "Computer Engineer",
-                                    "SWE @ Goldman Sachs",
-                                    "Previous SWE @ Verizon",
-                                    "Apps Team Lead @ Georgia Tech Smart Stadium",
-                                ]}
-                            />
-                        </span>
+                    <h2 className="text-center text-5xl font-semibold font-poppins text-sky-800 mb-4">
+                        <RotatingText
+                            text={[
+                                "Computer Engineer",
+                                "SWE @ Goldman Sachs",
+                                "Previous SWE @ Verizon",
+                                "Apps Team Lead @ Georgia Tech",
+                            ]}
+                        />
                     </h2>
                 </div>
             </div>
