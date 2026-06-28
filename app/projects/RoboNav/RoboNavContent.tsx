@@ -16,7 +16,7 @@ export default function RoboNavContent() {
             Autonomous Navigation Dashboard
           </h2>
           </div>
-          <p className="mt-3 text-gray-600">
+          <p className="mt-3 text-gray-600 text-lg leading-8">
           A lightweight React dashboard for monitoring and controlling the University Rover Challenge vehicle. It provides real-time telemetry, navigation, and control interfaces for testing and operation.          </p>
         </div>
   
@@ -39,7 +39,7 @@ export default function RoboNavContent() {
         </div>
         <div>
           <h3 className="mb-3 text-xl font-semibold font-poppins">Project Context</h3>
-          <p>
+          <p className="text-gray-600 text-lg leading-8">
             The University Rover Challenge is a competition organized by the University Rover Challenge (URC) Foundation. The challenge is to develop a rover that can navigate autonomously to a destination and perform a task. 
             I worked on this project as a part of the Sensors & Teleoperations team of Georgia Tech RoboNav in preparation for the 2025 competition. The original dashboard that 
             was used to telepoerate the rover did not offer a personalized interface for the team to control the rover. We decided to develop a new dashboard that would be more user-friendly and would allow for more 
@@ -50,7 +50,7 @@ export default function RoboNavContent() {
         {/* FEATURES */}
         <div>
           <h3 className="mb-3 text-xl font-semibold font-poppins">Features</h3>
-          <ul className="list-disc list-inside space-y-2 text-gray-700">
+          <ul className="list-disc list-inside space-y-2 text-gray-600 leading-7">
 <li>Telemetry: IMU, GPS coordinates, and status heartbeats </li>
 <li>Navigation: map view, waypoints, and coordinate display</li>
 <li>Control Panel: modes, gamepad input, and host settings</li>
@@ -60,7 +60,7 @@ export default function RoboNavContent() {
 
         <div>
           <h3 className="mb-3 text-xl font-semibold font-poppins">Collaborators</h3>
-          <p>
+          <p className="text-gray-600 text-lg leading-8">
             I worked in a team of 3 engineers in the Sensors & Telepoerations team of Georgia Tech RoboNav to develop this dashboard.
           </p>
         </div>

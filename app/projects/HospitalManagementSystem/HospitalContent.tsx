@@ -56,7 +56,7 @@ export default function HospitalContent() {
           </a>
         </div>
 
-        <p className="mt-3 text-gray-600">
+        <p className="mt-3 text-gray-600 text-lg leading-8">
           A full-stack hospital management platform designed to
           streamline patient intake, medical staff workflows,
           and secure hospital record management.
@@ -75,7 +75,7 @@ export default function HospitalContent() {
             <h4 className="font-semibold">
               Patient intake and visit tracking
             </h4>
-            <p className="text-sm text-gray-600">
+            <p className="text-gray-600 leading-7">
               Registers new patients and logs symptoms and treatments,
               giving staff a full picture of each patient's care timeline.
             </p>
@@ -85,7 +85,7 @@ export default function HospitalContent() {
             <h4 className="font-semibold">
               Medical staff workflow management
             </h4>
-            <p className="text-sm text-gray-600">
+            <p className="text-gray-600 leading-7">
               Manages doctor and nurse assignments, schedules, and
               patient loads to keep clinical operations running smoothly.
             </p>
@@ -95,7 +95,7 @@ export default function HospitalContent() {
             <h4 className="font-semibold">
               Normalized relational database schema
             </h4>
-            <p className="text-sm text-gray-600">
+            <p className="text-gray-600 leading-7">
               Built on a fully normalized MySQL schema to eliminate
               redundancy and maintain strong data integrity.
             </p>
@@ -103,7 +103,7 @@ export default function HospitalContent() {
 
           <div className="p-4 border border-gray-200 rounded-lg hover:shadow-md transition">
             <h4 className="font-semibold">RESTful backend</h4>
-            <p className="text-sm text-gray-600">
+            <p className="text-gray-600 leading-7">
               Flask-powered API layer separating business logic
               from the frontend with reliable CRUD operations.
             </p>
@@ -116,7 +116,7 @@ export default function HospitalContent() {
         <h3 className="mb-6 text-xl font-semibold font-poppins">
           Database Design 🧱
         </h3>
-        <p className="mt-3 text-gray-600">
+        <p className="mt-3 text-gray-600 text-lg leading-8">
           The backend <strong>MySQL store </strong>was build in a staged process, stemming from <strong>EERD diagramming </strong>used to maintain clear relationships within the hospital system.
         </p>
         <img
@@ -124,7 +124,7 @@ export default function HospitalContent() {
           className = "w-200 mx-auto rounded-xl"
           alt = "Home Page"
         />
-        <p className="mt-3 text-gray-600">
+        <p className="mt-3 text-gray-600 text-lg leading-8">
           The following steps included <strong>schema mapping</strong>, as well as <strong>normalization </strong>and table creation with <strong>strict foreign-key relationships </strong>to maintain <strong>data integrity </strong>across patients, visits, staff, and medical records.
         </p>
       </div>
@@ -145,7 +145,7 @@ export default function HospitalContent() {
 
             <ul className="space-y-3">
               {views.map((item, i) => (
-                <li key={i} className="flex gap-3 text-gray-700 text-sm">
+                <li key={i} className="flex gap-3 text-gray-600 leading-7">
                   <span className="text-blue-500 mt-[2px]">●</span>
                   <span>{item}</span>
                 </li>
@@ -161,7 +161,7 @@ export default function HospitalContent() {
 
             <ul className="space-y-3">
               {procedures.map((item, i) => (
-                <li key={i} className="flex gap-3 text-gray-700 text-sm">
+                <li key={i} className="flex gap-3 text-gray-600 leading-7">
                   <span className="text-green-500 mt-[2px]">●</span>
                   <span>{item}</span>
                 </li>
@@ -174,7 +174,7 @@ export default function HospitalContent() {
 
               <div>
           <h3 className="mb-3 text-xl font-semibold font-poppins ">Hospital Management System Demo 🎥</h3>
-          <p className="mb-4 text-gray-600">
+          <p className="mb-4 text-gray-600 text-lg leading-8">
             Below is a demo of the new and improved Hospital Management System that I developed.
           </p>
           <iframe

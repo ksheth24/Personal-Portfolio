@@ -27,7 +27,7 @@ export default function OHContent() {
             />
           </a>
           </div>
-          <p className="mt-3 text-gray-600">
+          <p className="mt-3 text-gray-600 text-lg leading-8">
 Full-stack queue management system for ECE 2035 office hours, which is the class I TA for. Ensures efficient student support through real-time queue tracking and TA-student interaction.
 </p>
         </div>
@@ -57,7 +57,7 @@ Full-stack queue management system for ECE 2035 office hours, which is the class
         {/* Problem I'm Solving 🛠️*/}
         <div>
           <h3 className="mb-3 text-xl font-semibold font-poppins">Problem I'm Solving 🛠️</h3>
-          <p className="mb-4 text-gray-600">
+          <p className="mb-4 text-gray-600 text-lg leading-8">
             As a TA for ECE 2035, I noticed that managing office hours was challenging due to the lack of an organized system that ensures students 
             got the help they needed in a timely manner. Often students would arrive and find long wait times, leading to frustration and decreased productivity.
             The initial solution to this issue was creating a simple sign-in sheet using Google Forms, but this proved to be inefffective as it was difficult to track real-time updates and manage the queue efficiently.
@@ -71,7 +71,7 @@ Full-stack queue management system for ECE 2035 office hours, which is the class
         </div>
         <div>
           <h3 className="mb-3 text-xl font-semibold font-poppins ">Queue Management System Demo 🎥</h3>
-          <p className="mb-4 text-gray-600">
+          <p className="mb-4 text-gray-600 text-lg leading-8">
             Below is a demo of the new and improved Office Hours Queue Management System that I developed to address these challenges. Students can <strong>easily join the queue</strong> and see how many people are in the queue, allowing them to<strong> gauge their expected wait time</strong>. TAs can <strong>efficiently manage the queue</strong>, call on students, and mark questions as resolved.
           </p>
           <iframe
@@ -96,7 +96,7 @@ Full-stack queue management system for ECE 2035 office hours, which is the class
           ${color === "orange" ? "border-orange-200 text-orange-600 bg-orange-50"   : ""}
           ${color === "yellow" ? "border-yellow-200 text-yellow-600 bg-yellow-50"   : ""}
         `}>{label}</span>
-        <p key={label + "-desc"} className="text-sm text-gray-600 leading-relaxed">{desc}</p>
+        <p key={label + "-desc"} className="text-gray-600 leading-7">{desc}</p>
       </>
     ))}
   </div>

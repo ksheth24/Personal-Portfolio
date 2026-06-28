@@ -14,7 +14,7 @@ export default function MovieStoreContent() {
             <img src="/GitHub.png" className="w-10" alt="githublogo" />
           </a>
         </div>
-        <p className="mt-3 text-gray-600">
+        <p className="mt-3 text-gray-600 text-lg leading-8">
           A Django-based online movie storefront and review platform with browsing, user accounts, a shopping cart, and an admin interface for managing content.
         </p>
       </div>
@@ -48,7 +48,7 @@ export default function MovieStoreContent() {
           ].map((f) => (
             <div key={f.title} className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
               <h4 className="font-semibold text-gray-900 mb-1">{f.title}</h4>
-              <p className="text-sm text-gray-600 leading-relaxed">{f.desc}</p>
+              <p className="text-gray-600 leading-7">{f.desc}</p>
             </div>
           ))}
         </div>
@@ -56,7 +56,7 @@ export default function MovieStoreContent() {
 
               <div>
           <h3 className="mb-3 text-xl font-semibold font-poppins ">Movie Store Demo 🎥</h3>
-          <p className="mb-4 text-gray-600">
+          <p className="mb-4 text-gray-600 text-lg leading-8">
             Below is a demo of the Movie Store application.
           </p>
           <iframe

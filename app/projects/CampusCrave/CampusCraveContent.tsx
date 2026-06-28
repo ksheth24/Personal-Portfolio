@@ -11,7 +11,7 @@ export default function CampusCraveContent() {
 
       <div>
         <h2 className="text-3xl font-bold font-montserrat">CampusCrave</h2>
-        <p className="mt-3 text-gray-600">
+        <p className="mt-3 text-gray-600 text-lg leading-8">
           CampusCrave is a student-run food marketplace built for Georgia Tech
           students to discover homemade meals, reserve orders, and sell food
           locally on campus. The platform handles everything from account
@@ -78,7 +78,7 @@ export default function CampusCraveContent() {
               <h4 className="mb-1 font-semibold text-gray-900">
                 {feature.title}
               </h4>
-              <p className="text-sm leading-relaxed text-gray-600">
+              <p className="text-gray-600 leading-7">
                 {feature.desc}
               </p>
             </div>
@@ -90,7 +90,7 @@ export default function CampusCraveContent() {
         <h3 className="mb-3 text-xl font-semibold font-poppins">
           Project Context
         </h3>
-        <p className="text-gray-600">
+        <p className="text-gray-600 text-lg leading-8">
           The idea comes from a common campus gap: students often want
           affordable, homemade, nearby food, while other students have the
           ability to cook and sell meals but lack a dedicated place to reach
@@ -142,7 +142,7 @@ export default function CampusCraveContent() {
               </span>
               <p
                 key={`${label}-desc`}
-                className="text-sm leading-relaxed text-gray-600"
+                className="text-gray-600 leading-7"
               >
                 {desc}
               </p>

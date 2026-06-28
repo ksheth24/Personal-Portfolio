@@ -26,7 +26,7 @@ export default function AgentContent() {
             />
           </a>
           </div>
-          <p className="mt-3 text-gray-600">
+          <p className="mt-3 text-gray-600 text-lg leading-8">
           An intelligent travel planning agent that <strong> creates personalized itineraries, emails trip plans to users, and marks destinations and routes on Google Maps</strong>. Streamlines trip planning from generation to real-world navigation.
           </p>
         </div>
@@ -55,41 +55,41 @@ export default function AgentContent() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 border border-gray-200 rounded-lg">
                   <h4 className="font-semibold">AI Chat Interface</h4>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-gray-600 leading-7">
                     Interactive chat interface that communicates with the AI travel planning agent.
                   </p>
                 </div>
                 <div className="p-4 border border-gray-200 rounded-lg">
                   <h4 className="font-semibold">State & Chat History</h4>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-gray-600 leading-7">
                     Maintains conversation state and stores past chat interactions.
                   </p>
                 </div>
 
                 <div className="p-4 border border-gray-200 rounded-lg">
                   <h4 className="font-semibold">Responsive UI</h4>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-gray-600 leading-7">
                     Modern interface designed to work smoothly across devices and screen sizes.
                   </p>
                 </div>
 
                 <div className="p-4 border border-gray-200 rounded-lg">
                   <h4 className="font-semibold">AI Trip Planning</h4>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-gray-600 leading-7">
                     Generates personalized travel itineraries based on user preferences and trip details.
                   </p>
                 </div>
 
                 <div className="p-4 border border-gray-200 rounded-lg">
                   <h4 className="font-semibold">Email Itineraries</h4>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-gray-600 leading-7">
                     Sends generated trip plans directly to you and your travel companions.
                   </p>
                 </div>
 
                 <div className="p-4 border border-gray-200 rounded-lg">
                   <h4 className="font-semibold">Google Maps Integration</h4>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-gray-600 leading-7">
                     Provides Google Maps links for restaurants, activities, and travel routes.
                   </p>
                 </div>
@@ -115,7 +115,7 @@ export default function AgentContent() {
         </div>
         <div>
           <p className="mb-0.5 font-semibold text-gray-900">{t.name}</p>
-          <p className="text-sm text-gray-600">{t.desc}</p>
+          <p className="text-gray-600 leading-7">{t.desc}</p>
         </div>
       </div>
     ))}

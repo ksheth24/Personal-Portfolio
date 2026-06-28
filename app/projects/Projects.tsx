@@ -11,6 +11,7 @@ import PersonalPortfolioProjectCard from "./PersonalPortolio/PersonalPortfolioPr
 import OHProjectCard from "./Office Hours Queue/OHProjectCard";
 import SnakeProjectCard from "./Embedded Snake Game/SnakeProjectCard";
 import MastermindProjectCard from "./MastermindGame/MastermindProjectCard";
+import ECE4180FinalProjectCard from "./ECE4180Final/ECE4180FinalProjectCard";
 
 function ProjectsCard() {
     const [isHardware, setIsHardware] = useState(false);
@@ -76,6 +77,7 @@ function ProjectsCard() {
             {/* Project grid */}
             {isHardware ? (
                 <div className="grid lg:grid-cols-3 gap-6 pt-1 px-5">
+                    <ECE4180FinalProjectCard />
                     <MastermindProjectCard />
                     <SnakeProjectCard />
                 </div>

@@ -27,7 +27,7 @@ export default function PersonalPortfolioContent() {
             />
           </a>
           </div>
-          <p className="mt-3 text-gray-600">
+          <p className="mt-3 text-gray-600 text-lg leading-8">
 An interactive portfolio showcasing projects, experience, and skills with responsive, animated project cards, searchable/filterable views, and detailed modal previews. Focused on clarity and accessibility, it delivers fast navigation, and convenient contact/resume access          
 </p>
         </div>
@@ -53,7 +53,7 @@ An interactive portfolio showcasing projects, experience, and skills with respon
         {/* FEATURES */}
         <div>
           <h3 className="mb-3 text-xl font-semibold font-poppins">Key Features</h3>
-          <ul className="list-disc list-inside space-y-2 text-gray-700">
+          <ul className="list-disc list-inside space-y-2 text-gray-600 leading-7">
 <li>
   <span className="font-bold">Sleek Home Screen</span>{" "}
 Hero section with a short introduction, rotating highlight text, and quick links to projects and resume; sets the visual tone and primary call-to-action. Emphasis on ease of navigation between pages. 

@@ -1,70 +1,47 @@
+import { FileClock } from "lucide-react";
 import Card from "../Card";
 
-
 function ResumeCard() {
-    return (
-        <section className = "flex flex-col min-h-screen overflow-hidden bg-gradient-to-br from-slate-100 via-sky-100 to-blue-200">
-            <div className="flex justify-center pt-12">
-                <Card />
+  return (
+    <section className="relative flex min-h-screen flex-col overflow-hidden bg-[linear-gradient(135deg,#f8fafc_0%,#e0f2fe_48%,#dbeafe_100%)]">
+      <div className="absolute left-1/2 top-32 h-80 w-80 -translate-x-1/2 rounded-full bg-white/35 blur-3xl" />
+      <div className="absolute right-[-8rem] top-72 h-80 w-80 rounded-full bg-sky-200/45 blur-3xl" />
+
+      <div className="relative z-10 flex justify-center pt-12">
+        <Card />
+      </div>
+
+      <div className="relative z-10 flex flex-1 items-center justify-center px-5 py-16">
+        <div className="w-full max-w-2xl overflow-hidden rounded-[1.75rem] border border-white/80 bg-white/85 shadow-xl ring-1 ring-slate-900/5 backdrop-blur">
+          <div className="border-b border-slate-200 bg-slate-950 px-6 py-5 text-white">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-sky-400/15">
+                <FileClock className="h-5 w-5 text-sky-200" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-wide text-sky-200">
+                  Resume
+                </p>
+                <h1 className="text-2xl font-bold font-montserrat">
+                  Work in progress
+                </h1>
+              </div>
             </div>
-            <div className = "mx-auto max-w-7x1 grid grid-cols-1 lg:grid-cols-[3fr_7fr] gap-8 px-6 py-12">
-                <div className="items-center flex-col space-y-6">
-                    <div> 
-                        <h1 className="text-7xl text-slate-900 font-sans mb-4 font-montserrat font-bold">
-                            My Resume
-                        </h1>
-                    </div>
-                    <div className="hover:shadow-md transiton-shadow hover:bg-gray-100 rounded-2xl bg-white backdrop-blur-md border border-white/70 shadow-lg p-6 ring-1 ring-black/10">
-                        <div className = "flex flex-row"> 
-                            <h3 className = "mb-2 text-lg font-semibold font-poppins">Email </h3>
-                        </div>
-                        <p className = "text-gray-600">
-                            keshavsheth11@gmail.com
-                        </p>
-                    </div>
+          </div>
 
-                    <div className="hover:shadow-md transiton-shadow hover:bg-gray-100 rounded-2xl bg-white backdrop-blur-md border border-white/70 shadow-lg p-6 ring-1 ring-black/10">
-                        <h3 className = "mb-2 text-lg font-semibold font-poppins">Phone Number </h3>
-                        <p className = "text-gray-600">
-                            973-727-6385
-                        </p>
-                    </div>
-
-                    <div className="hover:shadow-md transiton-shadow hover:bg-gray-100 rounded-2xl bg-white backdrop-blur-md border border-white/70 shadow-lg p-6 ring-1 ring-black/10">
-                        <h3 className = "mb-2 text-lg font-semibold font-poppins">LinkedIn</h3>
-                        <a
-                            href="https://www.linkedin.com/in/keshav-sheth/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-gray-600"
-                        >
-                           https://www.linkedin.com/in/keshav-sheth/
-                        </a>
-                    </div>
-
-                    <div className="hover:shadow-md transiton-shadow hover:bg-gray-100 rounded-2xl bg-white backdrop-blur-md border border-white/70 shadow-lg p-6 ring-1 ring-black/10">
-                        <h3 className = "mb-2 text-lg font-semibold font-poppins">GitHub</h3>
-                        <a
-                            href="https://github.com/ksheth24"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-gray-600"
-                        >
-                           https://github.com/ksheth24
-                        </a>
-                    </div>
-
-                </div>
-                <div className = "overflow-hidden bg-neutral-900 rounded-2xl shadow-xl border w-[60vw] h-[80vh] ring-1 ring-black/10 p-2">
-                    <embed 
-                        src = "/File.pdf"
-                        type = "application/pdf"
-                        className = "w-full h-full"
-                    />
-                </div>
-            </div>
-        </section>
-    );
+          <div className="px-6 py-10 text-center sm:px-10">
+            <h2 className="text-4xl font-bold text-slate-950 font-montserrat sm:text-5xl">
+              Resume page coming soon.
+            </h2>
+            <p className="mx-auto mt-5 max-w-lg text-base leading-7 text-slate-600 font-poppins">
+              This section is currently being updated and is temporarily
+              unavailable.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default ResumeCard;
