@@ -1,23 +1,23 @@
 'use client'
-import Image from "next/image";
+import { BriefcaseBusiness, FileText, FolderOpen, House } from "lucide-react";
 import NavIcon from "./HoverLabel";
 import Link from 'next/link';
 
 export default function Card() {
     return(
-        <div className="bg-black rounded-full items-center inline-flex h-12 w-60 p-4 gap-6 px-6 py-3">
-            <Link href = "/">
-                <NavIcon src = "/main.png" alt = "Main" label = "Home" />
+        <nav aria-label="Main navigation" className="inline-flex h-12 w-60 items-center justify-evenly rounded-full bg-black">
+            <Link href="/" aria-label="Home" className="group rounded-full">
+                <NavIcon icon={House} label="Home" />
             </Link>
-            <Link href = "/projects">
-                <NavIcon src = "/projects.png" alt = "Projects" label = "Projects" />
+            <Link href="/projects" aria-label="Projects" className="group rounded-full">
+                <NavIcon icon={FolderOpen} label="Projects" />
             </Link>
-            <Link href = "/experience">
-                <NavIcon src = "/experience.png" alt = "Experience" label = "Experience" />
+            <Link href="/experience" aria-label="Experience" className="group rounded-full">
+                <NavIcon icon={BriefcaseBusiness} label="Experience" />
             </Link>
-            <Link href = "/resume">
-                <NavIcon src = "/resumes.png" alt = "Resumes" label = "Resume" />
+            <Link href="/resume" aria-label="Resume" className="group rounded-full">
+                <NavIcon icon={FileText} label="Resume" />
             </Link>
-        </div>
+        </nav>
     )
 }

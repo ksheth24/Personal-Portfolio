@@ -36,11 +36,6 @@ export default function SnakeContent() {
       value: "3× Pushbutton",
       detail: "p21, p22, p23 — PullUp, active-LOW",
     },
-    {
-      label: "Audio",
-      value: "PWM Speaker",
-      detail: "PwmOut on p25 + DAC on p18",
-    },
   ];
 
   const modules = [
@@ -54,7 +49,7 @@ export default function SnakeContent() {
     },
     {
       file: "hardware.cpp / hardware.h",
-      desc: "Hardware initialization for uLCD, navigation switch, pushbuttons, PWM speaker, and serial communication.",
+      desc: "Hardware initialization for uLCD, navigation switch, pushbuttons, and serial communication.",
     },
     {
       file: "items.cpp / items.h",
@@ -101,9 +96,8 @@ export default function SnakeContent() {
 
         <p className="mt-3 text-gray-600 text-lg leading-8">
           A fully playable Snake game built in <strong>C++</strong> and deployed
-          directly onto an <strong>NXP LPC1768 ARM Cortex-M3</strong> microcontroller
-          using the <strong>Mbed OS</strong> framework. The project combines hardware
-          input handling, SPI display rendering, PWM audio, real-time game logic, and
+          on an <strong>Mbed microcontroller</strong>. The project combines hardware
+          input handling, SPI display rendering, real-time game logic, and
           custom data structures under tight embedded memory constraints.
         </p>
 
@@ -111,11 +105,9 @@ export default function SnakeContent() {
           {[
             "C++",
             "Embedded Systems",
-            "Mbed OS",
-            "ARM Cortex-M3",
+            "Mbed MCU",
             "SPI",
             "GPIO",
-            "PWM",
             "Doubly Linked List",
           ].map((tag) => (
             <span
@@ -154,9 +146,8 @@ export default function SnakeContent() {
         </h3>
 
         <p className="mb-5 text-gray-600 text-lg leading-8">
-          The game runs on the <strong>mbed NXP LPC1768</strong>, an ARM Cortex-M3
-          microcontroller with 512 KB Flash and 32 KB RAM. Peripherals are wired
-          directly to the board through GPIO, SPI, and PWM pins.
+          The game runs on an <strong>Mbed microcontroller</strong>. Peripherals are wired
+          directly to the board through GPIO and SPI pins.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -273,8 +264,8 @@ export default function SnakeContent() {
         </h3>
 
         <p className="mb-4 text-gray-600 text-lg leading-8">
-          Demo of Snake running live on the LPC1768 hardware with the uLCD display,
-          navigation switch, pushbutton controls, and audio feedback.
+          Demo of Snake running on the Mbed microcontroller with the uLCD display,
+          navigation switch, and pushbutton controls.
         </p>
 
         <iframe

@@ -17,10 +17,11 @@ export default function ECE4180FinalProjectCard() {
           Embedded Intruder Detection System
         </h3>
         <Image
-          src="/ECE4180/intruder-detection.png"
+          src="/ECE4180/intruder-detection-cleaned.png"
           alt="Embedded intruder detection system"
-          width={1000}
-          height={1000}
+          width={1536}
+          height={1024}
+          className="w-full aspect-[3188/1679] object-contain bg-[#e6e6e6]"
         />
         <p className="mt-2 text-sm text-gray-600">
           A dual-ESP32 detection system that combines servo scanning,
@@ -28,27 +29,11 @@ export default function ECE4180FinalProjectCard() {
           scheduling, and synchronized buzzer/IR threat response.
         </p>
         <div className="mt-4 flex flex-wrap gap-2 text-xs text-neutral-500">
-          <span className="rounded-full bg-neutral-100 px-3 py-1 font-bold">
-            ESP32-S3
-          </span>
-          <span className="rounded-full bg-neutral-100 px-3 py-1 font-bold">
-            ESP32-CAM
-          </span>
-          <span className="rounded-full bg-neutral-100 px-3 py-1 font-bold">
-            FreeRTOS
-          </span>
-          <span className="rounded-full bg-neutral-100 px-3 py-1 font-bold">
-            Edge Impulse
-          </span>
-          <span className="rounded-full bg-neutral-100 px-3 py-1 font-bold">
-            UART
-          </span>
-          <span className="rounded-full bg-neutral-100 px-3 py-1 font-bold">
-            PWM
-          </span>
-          <span className="rounded-full bg-neutral-100 px-3 py-1 font-bold">
-            HC-SR04
-          </span>
+          {["C++", "UART", "EdgeML", "FreeRTOS", "Threading", "WiFi", "ESP32", "PWM", "Power Management"].map((skill) => (
+            <span key={skill} className="rounded-full bg-neutral-100 px-3 py-1 font-bold">
+              {skill}
+            </span>
+          ))}
         </div>
         <div className="pt-4 flex justify-end">
           <span className="text-sm text-neutral-500">Learn More -&gt;</span>

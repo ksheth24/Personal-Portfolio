@@ -1,16 +1,10 @@
-import {
-  CalendarDays,
-  CheckCircle2,
-  Code2,
-  MoveUpRight,
-} from "lucide-react";
 import Card from "../Card";
 
 interface ExperienceItem {
+  id: string;
   company: string;
   role: string;
   date: string;
-  type: string;
   focus: string;
   description: string[];
   technologies: string[];
@@ -18,10 +12,10 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
+    id: "goldman-sachs",
     company: "Goldman Sachs",
     role: "Software Engineering Intern",
     date: "Jun 2026 - Present",
-    type: "Internship",
     focus: "Human Capital analytics platform",
     description: [
       "Architected and deployed a RAG-powered Human Capital analytics platform used across a 2,000+ person division, enabling executives to make data-driven hiring and workforce restructuring decisions.",
@@ -38,10 +32,10 @@ const experiences: ExperienceItem[] = [
     ],
   },
   {
+    id: "verizon",
     company: "Verizon",
     role: "Software Engineering Intern",
     date: "Jun 2025 - Aug 2025",
-    type: "Internship",
     focus: "Agentic AI infrastructure",
     description: [
       "Deployed an Agentic AI framework with kagent on AWS EKS to give platform engineers real-time Kubernetes cluster insights, improving troubleshooting speed by more than 60% for Verizon's API gateway.",
@@ -62,10 +56,10 @@ const experiences: ExperienceItem[] = [
     ],
   },
   {
+    id: "smart-stadium",
     company: "Smart Stadium",
     role: "Applications Team Lead",
     date: "Jan 2025 - Present",
-    type: "Leadership",
     focus: "Mobile app and backend systems",
     description: [
       "Led end-to-end development of a full-stack SwiftUI iOS app from planning to beta release, architecting systems to support 50,000+ concurrent game-day users.",
@@ -86,10 +80,10 @@ const experiences: ExperienceItem[] = [
     ],
   },
   {
+    id: "georgia-tech",
     company: "Georgia Tech School of Electrical and Computer Engineering",
     role: "Computer Architecture TA",
     date: "Sept 2025 - Present",
-    type: "Teaching",
     focus: "Systems, C, and computer architecture",
     description: [
       "Lead office hours to guide students through C programming, assembly debugging, Linux development tools, and performance optimization.",
@@ -100,138 +94,78 @@ const experiences: ExperienceItem[] = [
   },
 ];
 
-const focusAreas = ["AI Infrastructure", "Backend Systems", "Mobile", "Teaching"];
-
-function ExperienceCard() {
+export default function ExperienceCard() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-[linear-gradient(135deg,#f8fafc_0%,#e0f2fe_45%,#dbeafe_100%)] pb-24">
-      <div className="absolute left-[-12rem] top-28 h-96 w-96 rounded-full bg-white/55 blur-3xl" />
-      <div className="absolute right-[-10rem] top-96 h-96 w-96 rounded-full bg-sky-200/45 blur-3xl" />
-
-      <div className="relative z-10 flex justify-center pt-12">
+    <main className="min-h-screen bg-white pb-20 text-slate-900">
+      <div className="flex justify-center pt-12">
         <Card />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 py-14 sm:px-6">
-        <header className="mx-auto mb-14 max-w-4xl text-center">
-          <h1 className="text-5xl font-bold leading-tight text-slate-950 font-montserrat sm:text-7xl">
+      <div className="mx-auto max-w-6xl px-6 pt-12 sm:px-10 sm:pt-16">
+        <header className="mb-10 border-b border-slate-200 pb-6 sm:mb-12">
+          <h1 className="font-montserrat text-4xl font-bold tracking-tight sm:text-5xl">
             Experience
           </h1>
-          <div className="mt-7 flex flex-wrap justify-center gap-2">
-            {focusAreas.map((area) => (
-              <span
-                key={area}
-                className="rounded-full bg-white/80 px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 backdrop-blur"
-              >
-                {area}
-              </span>
-            ))}
-          </div>
         </header>
 
-        <div className="grid gap-6 lg:grid-cols-[18rem_1fr] lg:items-start">
-          <aside className="hidden rounded-2xl border border-white/80 bg-white/75 p-5 shadow-lg ring-1 ring-slate-900/5 backdrop-blur lg:sticky lg:top-8 lg:block">
-            <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-              Timeline
-            </p>
-            <div className="mt-5 space-y-4">
-              {experiences.map((exp, index) => (
-                <div key={exp.company} className="flex gap-3">
-                  <div className="flex flex-col items-center">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-sky-100 text-xs font-bold text-sky-800 ring-1 ring-sky-200">
-                      {index + 1}
-                    </span>
-                    {index < experiences.length - 1 ? (
-                      <span className="mt-2 h-10 w-px bg-sky-200" />
-                    ) : null}
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold leading-tight text-slate-950">
-                      {exp.company}
-                    </p>
-                    <p className="mt-1 text-xs font-medium text-slate-500">
-                      {exp.date}
-                    </p>
-                  </div>
-                </div>
+        <div className="grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-14">
+          <nav
+            aria-label="Experience timeline"
+            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-8"
+          >
+            <h2 className="mb-5 text-sm font-semibold text-slate-900">Timeline</h2>
+            <ol className="ml-1 border-l border-slate-200">
+              {experiences.map((exp) => (
+                <li key={exp.id} className="relative pb-5 pl-5 last:pb-0">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-1 top-2 size-2 rounded-full bg-sky-700"
+                  />
+                  <a
+                    href={'#' + exp.id}
+                    className="inline-block rounded-sm text-sm font-semibold leading-snug text-slate-800 underline-offset-4 hover:text-sky-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700"
+                  >
+                    {exp.company}
+                  </a>
+                  <p className="mt-1 text-sm text-slate-600">{exp.date}</p>
+                </li>
               ))}
-            </div>
-          </aside>
+            </ol>
+          </nav>
 
-          <div className="space-y-6">
-            {experiences.map((exp, index) => (
+          <div className="space-y-5">
+            {experiences.map((exp) => (
               <article
-                key={exp.company}
-                className="group rounded-[1.35rem] border border-white/80 bg-white/85 p-5 shadow-lg ring-1 ring-slate-900/5 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:shadow-xl sm:p-6"
+                key={exp.id}
+                id={exp.id}
+                className="scroll-mt-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
               >
-                <div className="grid gap-6 xl:grid-cols-[1fr_1.5fr]">
-                  <div className="flex flex-col justify-between rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50 via-white to-blue-50 p-5">
-                    <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wide text-sky-800 ring-1 ring-sky-200">
-                          {exp.type}
-                        </span>
-                        <span className="text-sm font-bold text-slate-400">
-                          0{index + 1}
-                        </span>
-                      </div>
-
-                      <h2 className="mt-5 text-2xl font-bold leading-tight text-slate-950 font-montserrat">
-                        {exp.company}
-                      </h2>
-                      <p className="mt-2 text-lg font-semibold text-sky-800 font-poppins">
-                        {exp.role}
-                      </p>
-                    </div>
-
-                    <div className="mt-8 space-y-3 text-sm font-medium text-slate-700">
-                      <p className="flex items-center gap-2">
-                        <CalendarDays className="h-4 w-4 text-sky-700" />
-                        {exp.date}
-                      </p>
-                      <p className="flex items-start gap-2">
-                        <Code2 className="mt-0.5 h-4 w-4 text-sky-700" />
-                        <span>{exp.focus}</span>
-                      </p>
-                    </div>
+                <header className="mb-4">
+                  <h2 className="font-montserrat text-2xl font-bold leading-snug tracking-tight">
+                    {exp.company}
+                  </h2>
+                  <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
+                    <p className="font-semibold text-sky-800">{exp.role}</p>
+                    <p className="text-sm text-slate-600">{exp.date}</p>
                   </div>
+                  <p className="mt-2 text-sm text-slate-600">{exp.focus}</p>
+                </header>
 
-                  <div className="flex flex-col justify-between py-1">
-                    <ul className="space-y-4">
-                      {exp.description.map((point) => (
-                        <li
-                          key={point}
-                          className="grid grid-cols-[1.25rem_1fr] gap-3 text-sm leading-6 text-slate-700 font-poppins"
-                        >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 text-sky-700" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
+                <ul className="list-disc space-y-2.5 pl-5 text-base leading-7 text-slate-700 marker:text-slate-400">
+                  {exp.description.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
 
-                    <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-200 pt-5">
-                      {exp.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-5 flex justify-end border-t border-slate-100 pt-4 text-sky-800 opacity-0 transition group-hover:opacity-100">
-                  <MoveUpRight className="h-4 w-4" />
-                </div>
+                <p className="mt-5 text-sm leading-6 text-slate-600">
+                  <span className="mr-2 font-semibold text-slate-900">Technologies</span>
+                  {exp.technologies.join(", ")}
+                </p>
               </article>
             ))}
           </div>
         </div>
       </div>
-    </section>
+    </main>
   );
 }
-
-export default ExperienceCard;

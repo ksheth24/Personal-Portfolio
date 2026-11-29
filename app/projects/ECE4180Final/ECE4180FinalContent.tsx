@@ -53,7 +53,7 @@ export default function ECE4180FinalContent() {
       color: "text-green-500",
     },
     {
-      name: "loudAhhShiz",
+      name: "alertTask",
       core: "Core 1",
       priority: "2",
       stack: "3072 B",
@@ -64,6 +64,13 @@ export default function ECE4180FinalContent() {
 
   return (
     <div className="space-y-10">
+      <Image
+        src="/ECE4180/intruder-detection-cleaned.png"
+        alt="Embedded intruder detection system prototype"
+        width={1536}
+        height={1024}
+        className="w-full aspect-[3188/1679] object-contain rounded-xl bg-[#e6e6e6]"
+      />
       <div>
         <div className="flex flex-row space-x-5 items-center">
           <h2 className="text-3xl font-bold font-montserrat">
@@ -224,9 +231,10 @@ export default function ECE4180FinalContent() {
         </p>
         <iframe
           className="rounded-xl w-full aspect-video"
-          src="https://www.youtube.com/embed/R8Y-ZJivDdA?si=JTLR-A6oU1raoUHM"
+          src="https://www.youtube.com/embed/jKHH-dgyvME?si=mlaV6PndHWkkrJnf"
           title="ECE 4180 Final Project Demo"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
       </div>

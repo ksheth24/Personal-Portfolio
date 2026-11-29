@@ -16,16 +16,16 @@ export default function SnakeProjectCard() {
                 height={1000}
             />
             <p className = "mt-2 text-sm text-gray-600">
-A fully playable Snake game built in C++ and deployed directly onto an NXP LPC1768
-          ARM Cortex-M3 microcontroller using the Mbed OS framework — covering peripheral
-          interfacing, real-time game logic, and custom data structures under tight hardware constraints.            </p>
+                A fully playable Snake game built in C++ and deployed on an Mbed
+                microcontroller — covering peripheral interfacing, real-time game
+                logic, and custom data structures under tight hardware constraints.
+            </p>
             <div className="mt-4 flex flex-wrap gap-2 text-xs text-neutral-500">
                 <span className="rounded-full bg-neutral-100 px-3 py-1 font-bold">C++</span>
                 <span className="rounded-full bg-neutral-100 px-3 py-1 font-bold">C</span>
                 <span className="rounded-full bg-neutral-100 px-3 py-1 font-bold">Mbed MCU</span>
                 <span className="rounded-full bg-neutral-100 px-3 py-1 font-bold">SPI</span>
                 <span className="rounded-full bg-neutral-100 px-3 py-1 font-bold">UART</span>
-                <span className="rounded-full bg-neutral-100 px-3 py-1 font-bold">PWM</span>
                 <span className="rounded-full bg-neutral-100 px-3 py-1 font-bold">GPIO</span>
             </div>
             <div className="pt-4 flex justify-end">

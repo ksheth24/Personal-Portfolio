@@ -29,9 +29,10 @@ function Hero() {
                         <RotatingText
                             text={[
                                 "Computer Engineer",
-                                "SWE @ Goldman Sachs",
-                                "Previous SWE @ Verizon",
-                                "Apps Team Lead @ Georgia Tech",
+                                "Previously at Goldman Sachs",
+                                "Multi-Robot Coordination Researcher",
+                                "Apps Team Lead at Smart Stadium",
+                                "Previously at Verizon",
                             ]}
                         />
                     </h2>
