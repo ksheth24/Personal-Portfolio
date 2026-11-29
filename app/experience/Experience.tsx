@@ -15,7 +15,7 @@ const experiences: ExperienceItem[] = [
     id: "goldman-sachs",
     company: "Goldman Sachs",
     role: "Software Engineering Intern",
-    date: "Jun 2026 - Present",
+    date: "Jun 2026 - Aug 2026",
     focus: "Human Capital analytics platform",
     description: [
       "Architected and deployed a RAG-powered Human Capital analytics platform used across a 2,000+ person division, enabling executives to make data-driven hiring and workforce restructuring decisions.",
