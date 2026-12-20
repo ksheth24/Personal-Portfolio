@@ -116,26 +116,16 @@ function GravityStarsBackground({
     }
   }, [initStars, redistributeStars]);
 
-  const handlePointerMove = React.useCallback(
-    (e: React.MouseEvent | React.TouchEvent) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      let clientX = 0;
-      let clientY = 0;
-      if ('touches' in e) {
-        const t = e.touches[0];
-        if (!t) return;
-        clientX = t.clientX;
-        clientY = t.clientY;
-      } else {
-        clientX = e.clientX;
-        clientY = e.clientY;
-      }
-      mouseRef.current = { x: clientX - rect.left, y: clientY - rect.top };
-    },
-    [],
-  );
+  React.useEffect(() => {
+    function handlePointerMove(event: PointerEvent) {
+      const rect = canvasRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      mouseRef.current = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    }
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', handlePointerMove);
+  }, []);
 
   const updateStars = React.useCallback(() => {
     const w = canvasSize.width;
@@ -284,14 +274,14 @@ function GravityStarsBackground({
     [dpr, glowIntensity, readColor],
   );
 
-  const animate = React.useCallback(() => {
+  const animate = React.useCallback(function frame() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     updateStars();
     drawStars(ctx);
-    animRef.current = requestAnimationFrame(animate);
+    animRef.current = requestAnimationFrame(frame);
   }, [updateStars, drawStars]);
 
   React.useEffect(() => {
@@ -348,8 +338,6 @@ function GravityStarsBackground({
       ref={containerRef}
       data-slot="gravity-stars-background"
       className={cn('relative size-full overflow-hidden', className)}
-      onMouseMove={(e) => handlePointerMove(e)}
-      onTouchMove={(e) => handlePointerMove(e)}
       {...props}
     >
       <canvas ref={canvasRef} className="block w-full h-full" />
