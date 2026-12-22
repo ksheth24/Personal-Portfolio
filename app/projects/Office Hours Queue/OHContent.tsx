@@ -16,7 +16,7 @@ export default function OHContent() {
             ECE 2035 Office Hours Queue
           </h2>
           <a
-            href="https://github.com/ksheth24/oh-queue-backend"
+            href="https://github.com/ksheth24/ECE2035-Office-Hour-Queue"
             target="_blank"
             rel="noopener noreferrer"
           > 

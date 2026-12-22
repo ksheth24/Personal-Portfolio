@@ -10,7 +10,7 @@ export default function MovieStoreContent() {
       <div>
         <div className="flex flex-row items-center space-x-4">
           <h2 className="text-3xl font-bold font-montserrat">Movie Store</h2>
-          <a href="https://github.com/ksheth24/Movie-Store" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/ksheth24/CS2340/tree/main/movie-store" target="_blank" rel="noopener noreferrer">
             <img src="/GitHub.png" className="w-10" alt="githublogo" />
           </a>
         </div>

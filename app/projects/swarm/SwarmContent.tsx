@@ -12,10 +12,12 @@ export default function SwarmContent() {
       <div>
         <h2 className="text-3xl font-bold font-montserrat">Swarm — Parallel N-Body Simulator</h2>
         <p className="mt-3 text-gray-600 text-lg leading-8">
-          In Swarm, every particle pulls on every other particle. Doubling the number of
-          particles roughly quadruples the work needed to calculate gravity. For my ECE 4122
-          final project at Georgia Tech, I extended a serial C++ simulator with an OpenMP
-          backend and an interactive OpenGL viewer.
+          A parallel N-body gravity simulator built for ECE 4122 at Georgia Tech.
+          Swarm uses <strong>OpenMP</strong> to distribute gravitational force
+          calculations across CPU threads and <strong>OpenGL</strong> to render
+          a rotating disk of particles in 3D. The viewer color-codes particles by
+          speed and supports camera controls, adjustable time steps, and real-time
+          switching between serial and parallel execution.
         </p>
       </div>
       <section>
@@ -37,7 +39,7 @@ export default function SwarmContent() {
             </figcaption>
           </figure>
           <p>
-            I parallelized the outer loop with <code className="text-base">schedule(static)</code>.
+            OpenMP distributes the outer loop across threads using <code className="text-base">schedule(static)</code>.
             Every target scans the same number of sources, so the threads can split the targets
             evenly before the loop starts. With eight threads, each handles 512 targets.
           </p>
@@ -50,25 +52,9 @@ export default function SwarmContent() {
         </div>
       </section>
       <div>
-        <h3 className="mb-5 text-2xl font-bold font-poppins">Leapfrog Integration</h3>
-        <div className="grid gap-4 sm:grid-cols-3">
-          {[
-            ["Half kick", "The simulation starts with a rotating disk. Each particle’s velocity advances by half a time step using its current acceleration."],
-            ["Drift", "The updated velocities move all particles forward one full step. The solver then recalculates gravity at the new positions."],
-            ["Half kick", "The new accelerations complete the velocity update. Reusing them at the start of the next step saves a second gravity calculation."],
-          ].map(([title, body], index) => (
-            <div key={title} className="relative rounded-lg border border-gray-200 p-4 transition hover:shadow-md">
-              <span className="absolute right-4 top-3 font-mono text-xs text-gray-300">0{index + 1}</span>
-              <h4 className="pr-8 text-lg font-semibold">{title}</h4>
-              <p className="mt-1 leading-7 text-gray-600">{body}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div>
         <h3 className="mb-5 text-2xl font-bold font-poppins">Performance</h3>
         <p className="mb-5 text-lg leading-8 text-gray-600">
-          I benchmarked 4,096 particles on an AMD EPYC 7513 on Georgia Tech’s PACE-ICE cluster.
+          The 4,096-particle benchmark ran on an AMD EPYC 7513 in Georgia Tech’s PACE-ICE cluster.
           The eight-thread run achieved 7.87× speedup, or about 98% parallel efficiency.
           These timings measure the simulation step with rendering disabled.
         </p>
@@ -84,38 +70,17 @@ export default function SwarmContent() {
         </dl>
       </div>
       <section>
-        <h3 className="mb-5 text-2xl font-bold font-poppins">Checking numerical accuracy</h3>
-        <p className="mb-4 text-lg leading-8 text-gray-600">
-          The verification mode starts both backends from the same seed and advances them
-          for the same number of steps. It checks the largest difference along any axis
-          for any particle, so a single diverging trajectory can fail the comparison.
-          It also compares the total energy of the two systems.
-        </p>
-        <dl className="divide-y divide-gray-100 rounded-xl border border-gray-200 px-5">
-          {[
-            ["Maximum position component error", "0.001"],
-            ["Maximum velocity component error", "0.01"],
-            ["Absolute difference in total energy", "0.0001"],
-          ].map(([metric, limit]) => (
-            <div key={metric} className="flex justify-between gap-4 py-3">
-              <dt className="text-gray-600">{metric}</dt>
-              <dd className="whitespace-nowrap font-mono">&lt; {limit}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-      <section>
         <h3 className="mb-5 text-2xl font-bold font-poppins">Rendering particle speed in OpenGL</h3>
         <div className="space-y-4 text-lg leading-8 text-gray-600">
           <p>
-            For each frame, I pack every particle’s 3D position and speed into a vertex.
-            I update a reusable vertex buffer with <code>glBufferSubData</code> and draw
+            For each frame, the renderer packs every particle’s 3D position and speed into a vertex.
+            It updates a reusable vertex buffer with <code>glBufferSubData</code> and draws
             the entire swarm in one <code>GL_POINTS</code> call.
           </p>
           <p>
             The GLSL vertex shader applies the camera and perspective transforms.
             The fragment shader maps speed to color, making faster particles stand out
-            as the disk rotates. I measured about <strong>51 FPS</strong> in the viewer.
+            as the disk rotates. The viewer ran at about <strong>51 FPS</strong> during testing.
           </p>
           <figure className="rounded-xl bg-slate-950 p-5 text-sm text-white">
             <div className="h-2 rounded-full bg-linear-to-r from-[#3380ff] to-[#ff661a]" />
@@ -124,7 +89,7 @@ export default function SwarmContent() {
             </figcaption>
           </figure>
           <p>
-            The viewer lets me orbit and zoom, pause the simulation, change the time step,
+            Users can orbit and zoom, pause the simulation, change the time step,
             and switch between serial and OpenMP execution without restarting the swarm.
           </p>
         </div>

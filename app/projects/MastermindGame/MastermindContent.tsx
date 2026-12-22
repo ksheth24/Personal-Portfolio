@@ -93,7 +93,7 @@ export default function MastermindAIContent() {
           </h2>
 
           <a
-            href="https://github.com/ksheth24/Embedded-AI-ML-Mastermind-Solver"
+            href="https://github.com/ksheth24/ECE4180/tree/main/Lab4"
             target="_blank"
             rel="noopener noreferrer"
           >

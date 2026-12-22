@@ -71,17 +71,23 @@ export default function ScoutContent() {
           </a>
         </div>
         <p className="mt-3 text-gray-600 text-lg leading-8">
-          SCOUT (Smart Cat Observation &amp; Unmanned Trap) is a smart trap
-          our team built for CS 4605 at Georgia Tech to help volunteers
-          with trap-neuter-return programs. It combines image recognition
-          with an ultrasonic sensor to check that a cat is fully inside
-          before closing the gate.
+          A Raspberry Pi 5–based trap built for CS 4605 (Mobile and Ubiquitous
+          Computing) at Georgia Tech. SCOUT helps trap-neuter-return volunteers
+          distinguish cats from other animals using an on-device image classifier.
+          An HC-SR04 ultrasonic sensor checks the animal’s position before a servo
+          releases the gate.
+        </p>
+      </div>
+      <div>
+        <h3 className="mb-3 text-2xl font-bold font-poppins">Hardware Prototype</h3>
+        <p className="text-gray-600 text-lg leading-8">
+          <strong>Role:</strong> Hardware team member responsible for the entire
+          physical prototype, from design and assembly through testing.
         </p>
         <p className="mt-3 text-gray-600 text-lg leading-8">
-          I was on the hardware team and <strong>owned the entire hardware
-          prototype</strong>. I wired the sensor and servo to the Raspberry
-          Pi, mounted them on the trap, and connected the servo arm to the
-          existing mechanical trigger with a cord.
+          Two push buttons arm and disarm the trap. A rear-mounted sensor measures
+          how far the animal has entered. Once both checks pass, the Raspberry Pi
+          drives a servo that pulls a cord attached to the gate’s mechanical trigger.
         </p>
       </div>
 
@@ -112,15 +118,14 @@ export default function ScoutContent() {
         <div className="grid md:grid-cols-2 gap-6">
           <div className="space-y-3 text-gray-600 text-lg leading-8">
             <p>
-              The Pi camera images were too low in quality for reliable classification,
-              so we paired uploaded animal photos with a physical target for
-              <strong> 50 staged trials</strong>. We used no live animals.
+              The Pi camera could not capture enough detail for reliable classification.
+              The <strong>50 staged trials</strong> paired uploaded animal photos
+              with a physical target. No live animals were used.
             </p>
             <p>
               The gate stayed open in <strong>all 8 doorway trials</strong>.
               In the three trials where it failed to close, the servo turned
-              but the cord slipped off the trigger. Securing that connection
-              would be my first change to the next prototype.
+              but the cord slipped off the trigger.
             </p>
           </div>
 
@@ -148,13 +153,36 @@ export default function ScoutContent() {
         <h3 className="mb-5 text-2xl font-bold font-poppins">
           Hardware
         </h3>
-        <Image
-        src="/scout/prototype.png"
-        alt="SCOUT prototype with the servo mounted beside the trap door"
-        width={994}
-        height={873}
-        className="mb-5 w-full aspect-[3188/1679] object-contain rounded-xl bg-[#e6e6e6]"
-      />
+        <div className="mb-6 space-y-8">
+          {[
+            {
+              title: "Component Layout",
+              src: "/scout/components.png",
+              width: 1247,
+              height: 807,
+              alt: "SCOUT trap with the Pi, power adapter and buttons on top, the servo and trigger by the gate, and the ultrasonic sensor at the rear.",
+            },
+            {
+              title: "Wiring Diagram",
+              src: "/scout/wiring.png",
+              width: 811,
+              height: 687,
+              alt: "Raspberry Pi 5 connections to the HC-SR04 sensor, digital servo, and arm and disarm buttons.",
+            },
+          ].map(({ title, src, width, height, alt }) => (
+            <figure key={src}>
+              <a href={src} target="_blank" rel="noopener noreferrer"
+                className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-sky-700">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="text-lg font-semibold">{title}</h4>
+                  <span className="text-sm text-sky-800 group-hover:underline">Open full size ↗</span>
+                </div>
+                <Image src={src} alt={alt} width={width} height={height} unoptimized
+                  className="mx-auto h-auto max-w-full rounded-xl border border-gray-200" />
+              </a>
+            </figure>
+          ))}
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {hardware.map((hw) => (
             <div key={hw.label} className="p-4 border border-gray-200 rounded-lg">

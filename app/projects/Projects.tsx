@@ -10,21 +10,21 @@ import DetectionDemo from './scout/DetectionDemo';
 import VideoPreview from './VideoPreview';
 import styles from "./Projects.module.css";
 
-const categories = ["All projects", "Embedded Systems", "Robotics", "AI & Software", "Parallel Computing"];
+const categories = ["All projects", "C++/Embedded Systems", "Software"];
 const scout = {
   name: "SCOUT",
   image: "/scout/prototype.png",
   category: categories[1],
-  summary: "I built the hardware prototype for a smart cat trap that pairs image recognition with an ultrasonic sensor to keep the gate open while a cat is in the doorway.",
+  summary: "A Raspberry Pi–controlled trap that uses image recognition and ultrasonic sensing to detect cats and close the gate once they are fully inside.",
   tech: ["Raspberry Pi 5", "Ultrasonic Sensing", "Servo Control", "Python"],
   Content: dynamic(() => import("./scout/ScoutContent")),
 };
 const swarm = {
   name: "Swarm — Parallel N-Body Simulator",
   image: "/swarm/poster.jpg",
-  category: categories[4],
-  summary: "I used OpenMP to simulate gravity between 4,096 particles and OpenGL to visualize their motion. Eight CPU threads ran each simulation step 7.87× faster than the serial version.",
-  tech: ["C++", "OpenMP", "OpenGL", "GLSL", "Leapfrog Integration", "CMake"],
+  category: categories[1],
+  summary: "A C++ N-body simulator that computes gravitational forces in parallel with OpenMP and renders particle motion in 3D using OpenGL.",
+  tech: ["C++", "OpenMP", "OpenGL", "GLSL", "CMake"],
   Content: dynamic(() => import("./swarm/SwarmContent")),
 };
 
@@ -58,7 +58,7 @@ const projects = [
   {
     name: "AI Travel Agent",
     image: "/TPAgentProject.png",
-    category: categories[3],
+    category: categories[2],
     summary: "A travel planner that builds personalized itineraries, emails trip plans and maps routes between destinations.",
     tech: ["React", "TypeScript", "Node.js", "OpenAI API", "Google Maps"],
     Content: dynamic(() => import("./AI Travel Agent/AgentContent")),
@@ -66,7 +66,7 @@ const projects = [
   {
     name: "Campus Crave",
     image: "/CampusCrave/Page.png",
-    category: categories[3],
+    category: categories[2],
     summary: "A campus marketplace where Georgia Tech students can order homemade meals from student chefs or sell their own dishes.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Spring Boot", "Spring Security", "JWT", "MySQL", "Cloudinary"],
     Content: dynamic(() => import("./CampusCrave/CampusCraveContent")),
@@ -74,7 +74,7 @@ const projects = [
   {
     name: "Hospital Management System",
     image: "/HPSOfficial.png",
-    category: categories[3],
+    category: categories[2],
     summary: "A full-stack application for managing patient intake, hospital records and medical staff workflows.",
     tech: ["Flask", "React", "Node.js", "JavaScript", "MySQL"],
     Content: dynamic(() => import("./HospitalManagementSystem/HospitalContent")),
@@ -82,7 +82,7 @@ const projects = [
   {
     name: "ECE 2035 Office Hours Queue",
     image: "/OHQueue/TAPage.png",
-    category: categories[3],
+    category: categories[2],
     summary: "A live queue for Georgia Tech’s ECE 2035 office hours. Students can track their place while teaching assistants manage requests for help.",
     tech: ["Next.js", "React", "AWS RDS", "AWS Elastic Beanstalk", "Tailwind CSS"],
     Content: dynamic(() => import("./Office Hours Queue/OHContent")),
@@ -90,7 +90,7 @@ const projects = [
   {
     name: "Movie Store",
     image: "/MovieStore/HomePage.png",
-    category: categories[3],
+    category: categories[2],
     summary: "A Django storefront where visitors can browse films, write reviews and purchase movies through a shopping cart.",
     tech: ["Django", "Python", "MySQL"],
     Content: dynamic(() => import("./Movie Store/MovieStoreContent")),
@@ -106,7 +106,7 @@ const projects = [
   {
     name: "Personal Portfolio",
     image: "/PersonalPortfolio/Home.png",
-    category: categories[3],
+    category: categories[2],
     summary: "An interactive portfolio bringing together my engineering projects, experience and résumé in a responsive interface.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
     Content: dynamic(() => import("./PersonalPortolio/PersonalPortfolioContent")),
@@ -118,6 +118,15 @@ const featured = [swarm, scout, projects[2]];
 const panel = "rounded-3xl border border-slate-300 bg-white shadow-[0_12px_36px_-18px_#23446c40]";
 const heading = "font-montserrat text-2xl font-bold tracking-tight sm:text-3xl";
 const arrow = "grid size-11 place-items-center rounded-full border border-slate-300 bg-white shadow-sm hover:bg-black hover:text-white motion-safe:transition motion-safe:active:scale-90";
+
+function ProjectLabel({ project }: { project: Project }) {
+  return (
+    <span className="min-w-0 flex-1 text-sm font-semibold lg:text-base">
+      {project.name}
+      <span className="mt-1 block text-xs font-normal text-slate-600">{project.category}</span>
+    </span>
+  );
+}
 
 function Thumbnail({ project }: { project: Project }) {
   return <Image width={72} height={60} src={project.image} alt=""
@@ -156,7 +165,7 @@ function Preview({ project, spotlight = false }: { project: Project; spotlight?:
         <p className="leading-relaxed text-slate-600 lg:text-lg">{summary}</p>
         {!spotlight && <h4 className="font-poppins font-semibold">Technologies</h4>}
         <ul className="flex flex-wrap gap-2">
-          {(spotlight ? tech.slice(0, 3) : tech).map(tag => (
+          {tech.map(tag => (
             <li key={tag} className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-slate-700">{tag}</li>
           ))}
         </ul>
@@ -269,7 +278,8 @@ export default function ProjectsCard() {
             {featured.map((p, i) => (
               <button key={p.name} aria-pressed={i === slide} onClick={() => setSlide(i)}
                 className="group relative flex flex-col items-center gap-2 overflow-hidden rounded-2xl border border-slate-300 bg-white/60 p-2 text-xs font-semibold hover:bg-white aria-pressed:border-black aria-pressed:bg-white aria-pressed:shadow-md motion-safe:transition sm:flex-row sm:gap-4 sm:p-4 sm:text-left sm:text-sm lg:text-base">
-                <Thumbnail project={p} />{p.name}
+                <Thumbnail project={p} />
+                <ProjectLabel project={p} />
                 {slide === i && <motion.span layoutId={reduced ? undefined : "spotlight-line"} transition={{ type: "spring", stiffness: 400, damping: 36 }} className="absolute inset-x-3 bottom-0 h-1 rounded-full bg-black" />}
               </button>
             ))}
@@ -299,7 +309,7 @@ export default function ProjectsCard() {
                     <button key={p.name} aria-pressed={current === p} onClick={() => setSelection(p)}
                       className="group flex w-60 shrink-0 snap-start items-center gap-3 rounded-xl border border-transparent p-3 text-left hover:bg-white aria-pressed:border-blue-300 aria-pressed:bg-blue-100/70 motion-safe:transition-colors md:w-full">
                       <Thumbnail project={p} />
-                      <span className="flex-1 text-sm font-semibold lg:text-base">{p.name}<span className="mt-1 block text-xs font-normal text-slate-600">{p.category}</span></span>
+                      <ProjectLabel project={p} />
                       <ChevronRight size={15} className="shrink-0" />
                     </button>
                   ))}

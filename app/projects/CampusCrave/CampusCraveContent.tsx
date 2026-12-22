@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 export default function CampusCraveContent() {
   return (
     <div className="space-y-8">
@@ -10,7 +12,12 @@ export default function CampusCraveContent() {
       />
 
       <div>
-        <h2 className="text-3xl font-bold font-montserrat">CampusCrave</h2>
+        <div className="flex items-center gap-5">
+          <h2 className="text-3xl font-bold font-montserrat">CampusCrave</h2>
+          <a href="https://github.com/ksheth24/Campus-Crave" target="_blank" rel="noopener noreferrer">
+            <Image src="/GitHub.png" width={40} height={40} alt="CampusCrave on GitHub" className="transition hover:scale-110" />
+          </a>
+        </div>
         <p className="mt-3 text-gray-600 text-lg leading-8">
           CampusCrave is a student-run food marketplace built for Georgia Tech
           students to discover homemade meals, reserve orders, and sell food

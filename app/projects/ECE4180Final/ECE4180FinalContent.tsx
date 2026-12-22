@@ -77,7 +77,7 @@ export default function ECE4180FinalContent() {
             Embedded Intruder Detection System
           </h2>
           <a
-            href="https://github.com/ksheth24/ECE4180"
+            href="https://github.com/ksheth24/ECE4180/tree/main/FinalProject"
             target="_blank"
             rel="noopener noreferrer"
           >

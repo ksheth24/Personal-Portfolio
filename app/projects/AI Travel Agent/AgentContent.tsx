@@ -15,7 +15,7 @@ export default function AgentContent() {
             AI Travel Agent
           </h2>
           <a
-            href="https://github.com/ksheth24/cf_ai_trip_agent"
+            href="https://github.com/ksheth24/AI-Travel-Agent"
             target="_blank"
             rel="noopener noreferrer"
           > 
