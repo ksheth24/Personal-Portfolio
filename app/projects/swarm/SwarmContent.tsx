@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function SwarmContent() {
   return (
     <div className="space-y-10">
@@ -10,7 +12,17 @@ export default function SwarmContent() {
         referrerPolicy="strict-origin-when-cross-origin"
       />
       <div>
-        <h2 className="text-3xl font-bold font-montserrat">Swarm — Parallel N-Body Simulator</h2>
+        <div className="flex items-center gap-5">
+          <h2 className="text-3xl font-bold font-montserrat">Swarm — Parallel N-Body Simulator</h2>
+          <a
+            href="https://github.com/ksheth24/ECE4122/tree/main/Final%20Project"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0"
+          >
+            <Image src="/GitHub.png" width={40} height={40} alt="Swarm on GitHub" className="transition hover:scale-110" />
+          </a>
+        </div>
         <p className="mt-3 text-gray-600 text-lg leading-8">
           A parallel N-body gravity simulator built for ECE 4122 at Georgia Tech.
           Swarm uses <strong>OpenMP</strong> to distribute gravitational force

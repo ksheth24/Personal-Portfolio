@@ -4,10 +4,11 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Layers, Search, X } from "lucide-react";
 import BubbleBackground from "../BubbleBackground";
 import DetectionDemo from './scout/DetectionDemo';
 import VideoPreview from './VideoPreview';
+import { labs } from './labs/Labs';
 import styles from "./Projects.module.css";
 
 const categories = ["All projects", "C++/Embedded Systems", "Software"];
@@ -28,17 +29,28 @@ const swarm = {
   Content: dynamic(() => import("./swarm/SwarmContent")),
 };
 
+const labProjects = labs.map(lab => ({ ...lab, category: categories[1] }));
+const labGroup = {
+  name: "ECE 4122 Labs",
+  category: categories[1],
+  image: "/labs/game-of-life.png",
+  children: labProjects,
+};
+
+const intruder = {
+  name: "Embedded Intruder Detection System",
+  image: "/ECE4180/intruder-detection-cleaned.png",
+  category: categories[1],
+  summary: "Two ESP32 boards coordinate ultrasonic scanning and camera classification to detect intruders and trigger a synchronized alarm.",
+  tech: ["C++", "ESP32", "FreeRTOS", "Edge Impulse", "UART", "PWM", "Wi-Fi"],
+  Content: dynamic(() => import("./ECE4180Final/ECE4180FinalContent")),
+};
+
 const projects = [
   swarm,
   scout,
-  {
-    name: "Embedded Intruder Detection System",
-    image: "/ECE4180/intruder-detection-cleaned.png",
-    category: categories[1],
-    summary: "Two ESP32 boards coordinate ultrasonic scanning and camera classification to detect intruders and trigger a synchronized alarm.",
-    tech: ["C++", "ESP32", "FreeRTOS", "Edge Impulse", "UART", "PWM", "Wi-Fi"],
-    Content: dynamic(() => import("./ECE4180Final/ECE4180FinalContent")),
-  },
+  intruder,
+  labGroup,
   {
     name: "Embedded AI/ML Mastermind Solver",
     image: "/Mastermind/homescreen.png",
@@ -113,22 +125,23 @@ const projects = [
   },
 ];
 
-type Project = typeof projects[number];
-const featured = [swarm, scout, projects[2]];
+type Entry = typeof projects[number];
+type Project = Exclude<Entry, typeof labGroup> | typeof labProjects[number];
+const featured = [swarm, scout, intruder];
 const panel = "rounded-3xl border border-slate-300 bg-white shadow-[0_12px_36px_-18px_#23446c40]";
 const heading = "font-montserrat text-2xl font-bold tracking-tight sm:text-3xl";
 const arrow = "grid size-11 place-items-center rounded-full border border-slate-300 bg-white shadow-sm hover:bg-black hover:text-white motion-safe:transition motion-safe:active:scale-90";
 
-function ProjectLabel({ project }: { project: Project }) {
+function ProjectLabel({ project }: { project: Entry }) {
   return (
     <span className="min-w-0 flex-1 text-sm font-semibold lg:text-base">
       {project.name}
-      <span className="mt-1 block text-xs font-normal text-slate-600">{project.category}</span>
+      <span className="mt-1 block text-xs font-normal text-slate-600">{project.category}{"children" in project && " · " + project.children.length + " labs"}</span>
     </span>
   );
 }
 
-function Thumbnail({ project }: { project: Project }) {
+function Thumbnail({ project }: { project: Entry }) {
   return <Image width={72} height={60} src={project.image} alt=""
     className="h-12 w-14 shrink-0 rounded-lg bg-slate-100 object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105" />;
 }
@@ -137,7 +150,9 @@ function Preview({ project, spotlight = false }: { project: Project; spotlight?:
   const dialog = useRef<HTMLDialogElement>(null);
   const [opened, setOpened] = useState(false);
   const { Content, name, category, image, summary, tech } = project;
-  const picture = project === swarm ? (
+  const picture = "Preview" in project ? (
+    !project.Preview ? null : opened ? <div className="aspect-video" /> : <project.Preview />
+  ) : project === swarm ? (
     <div className="self-center">
       {opened ? <div className="aspect-video" /> : (
         <VideoPreview src="/swarm/preview.mp4?v=2" poster={swarm.image} label="Simulated particles orbiting under gravity" />
@@ -243,15 +258,41 @@ export function HomeProject() {
   );
 }
 
+function LabCollection({ initial }: { initial: typeof labProjects[number] }) {
+  const [active, select] = useState(initial);
+  return (
+    <>
+      <div className="mb-4 border-b border-slate-200 pb-5">
+        <h3 className="mb-3 flex items-center gap-2 text-lg font-semibold">
+          <Layers size={19} /> {labGroup.name}
+        </h3>
+        <div role="group" aria-label="Choose a lab" className="flex flex-wrap gap-2">
+          {labProjects.map(lab => (
+            <button key={lab.lab} aria-pressed={active === lab} onClick={() => select(lab)}
+              className="rounded-lg border border-slate-200 px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100 aria-pressed:border-sky-700 aria-pressed:bg-sky-50 aria-pressed:text-sky-900">
+              {lab.name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ProjectTransition project={active} />
+    </>
+  );
+}
+
 export default function ProjectsCard() {
   const reduced = useReducedMotion();
   const [slide, setSlide] = useState(0);
   const [category, setCategory] = useState(categories[0]);
   const [query, setQuery] = useState("");
   const [selection, setSelection] = useState(projects[0]);
+  const term = query.trim().toLowerCase();
+  const matches = (p: Project) =>
+    [p.name, p.category, p.summary, ...p.tech].join(" ").toLowerCase().includes(term);
+  const matchedLab = labProjects.find(matches);
   const results = projects.filter(p =>
     (category === categories[0] || category === p.category) &&
-    [p.name, p.category, p.summary, ...p.tech].join(" ").toLowerCase().includes(query.trim().toLowerCase())
+    ("children" in p ? p.name.toLowerCase().includes(term) || matchedLab : matches(p))
   );
   const current = results.includes(selection) ? selection : results[0];
   const count = results.length + (results.length === 1 ? " project" : " projects");
@@ -285,7 +326,7 @@ export default function ProjectsCard() {
             ))}
           </div>
         </section>
-        <section className={styles.explorer + " mt-12"} aria-label="Project explorer">
+        <section id="explorer" className="mt-12 scroll-mt-24" aria-label="Project explorer">
           <div className="flex items-center justify-between">
             <h2 className={heading}>Project Explorer</h2>
             <span role="status" className="text-sm text-slate-600">{count}</span>
@@ -315,8 +356,10 @@ export default function ProjectsCard() {
                   ))}
                 </div>
               </div>
-              <div className="min-w-0 p-5 sm:p-8 md:sticky md:top-24 md:self-start" aria-live="polite">
-                <ProjectTransition project={current} />
+              <div className="min-w-0 p-5 sm:p-8 md:self-start" aria-live="polite">
+                {"children" in current ? (
+                  <LabCollection key={term} initial={matchedLab ?? current.children[0]} />
+                ) : <ProjectTransition project={current} />}
               </div>
             </div>
           ) : (
